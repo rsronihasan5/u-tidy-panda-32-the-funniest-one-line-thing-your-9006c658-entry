@@ -20,7 +20,9 @@ def validate(text):
         raise ValueError("entry must be a single line")
     if not 1 <= len(text) <= 120:
         raise ValueError("entry must be 1-120 characters")
+    # Gate counts characters, not bytes; encode to prove UTF-8 validity.
     text.encode("utf-8")
+    return len(text)
 
 
 def main():
