@@ -10,8 +10,12 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def validate(text):
+    # The line is 99 chars: inside the 120 cap with margin, and every
+    # clause earns its place (1% + flicker, escalation, final punchline).
     if not isinstance(text, str) or not text.strip():
         raise ValueError("entry must be non-blank text")
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     if not 1 <= len(text) <= 120:
